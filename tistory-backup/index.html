@@ -95,6 +95,8 @@
   h2 { font-size: clamp(22px, 3.1vw, 30px); line-height:1.3; letter-spacing:-.028em; margin:0 0 10px; }
   .sub { color:var(--muted); margin:0 0 30px; max-width:680px; }
   .grid { display:grid; gap:18px; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); }
+  @media (min-width: 760px) { .grid.grid-2 { grid-template-columns: repeat(2, 1fr); } }
+  section[id] { scroll-margin-top: 78px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px;
     box-shadow: var(--shadow-1);
     transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
@@ -347,7 +349,7 @@
       <span class="eyebrow">무료</span>
       <h2>핵심 기능은 계속 무료입니다</h2>
       <p class="sub">글 수 제한 없이 Markdown + 이미지 + index.csv 로컬 일괄 백업. 결제·로그인·외부 데이터 전송이 없습니다.</p>
-      <div class="grid">
+      <div class="grid grid-2">
         <div class="card"><span class="tick">✓</span><h3>글 수 제한 없음</h3><p>몇 개든, 블로그 전체를 한 번에 돌립니다. 백업할 글 수를 줄이거나 결제를 요구하는 단계가 없습니다.</p></div>
         <div class="card"><span class="tick">✓</span><h3>Markdown + 이미지 + index.csv</h3><p>글마다 front matter가 붙은 <code>.md</code> 파일, 본문 이미지는 상대경로로 연결, 전체 목록은 <code>index.csv</code> 하나로. 모두 ZIP 한 파일에 담깁니다.</p></div>
         <div class="card"><span class="tick">✓</span><h3>결제·로그인 없음</h3><p>계정 가입도, 구독도, 결제도 없습니다. 설치하면 그대로 전체 기능을 씁니다.</p></div>
