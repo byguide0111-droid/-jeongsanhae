@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blog Backup for Tistory — 티스토리 글을 Markdown으로 한 번에</title>
-<meta name="description" content="티스토리 블로그의 글과 이미지를 Markdown·ZIP으로 한 번에 백업하는 크롬 확장. 설치 후 3분, 서버 업로드 없음.">
+<meta name="description" content="티스토리 블로그의 글과 이미지를 Markdown·ZIP으로 한 번에 백업하는 크롬 확장. 글 수 제한 없이 무료, 서버 업로드 없음.">
 <meta property="og:title" content="Blog Backup for Tistory — 티스토리 블로그를 Markdown으로">
-<meta property="og:description" content="공식 백업은 30일에 한 번, HTML 묶음. 이 확장은 원할 때 바로, Markdown + 이미지 + index.csv ZIP 하나로 만듭니다.">
+<meta property="og:description" content="공식 백업은 30일에 한 번, HTML 묶음. 이 확장은 원할 때 바로, Markdown + 이미지 + index.csv ZIP 하나로 만듭니다. 글 수 제한 없이 무료.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icons/icon128.png">
 <style>
@@ -47,18 +47,11 @@
   .card p { margin:0; color: var(--muted); font-size: 15px; }
   .num { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px;
     background:var(--soft); color:var(--accent-dark); font-weight:800; font-size:13px; margin-bottom:10px; }
+  .tick { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px;
+    background:#eaf7f0; color:#12855b; font-weight:800; font-size:14px; margin-bottom:10px; }
   pre { background:#15181d; color:#e8eaee; border-radius:14px; padding:18px 20px; overflow:auto;
     font-size: 13.5px; line-height:1.6; }
   .tree { color:#9aa4b2; }
-  .price { display:flex; gap:18px; flex-wrap:wrap; align-items:stretch; }
-  .plan { flex:1 1 260px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; }
-  .plan.hot { border-color: var(--accent); box-shadow: 0 10px 30px rgba(255,106,26,.12); }
-  .amount { font-size: 38px; font-weight: 800; letter-spacing:-.03em; margin: 6px 0 2px; }
-  .amount span { font-size:15px; font-weight:600; color:var(--muted); }
-  .plan ul { padding-left: 18px; margin: 14px 0 18px; color:#33383f; font-size:15px; }
-  .plan li { margin-bottom:6px; }
-  .pill { font-size:12px; font-weight:800; color:var(--accent-dark); background:var(--soft);
-    padding:3px 9px; border-radius:999px; }
   details { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
   summary { font-weight:700; cursor:pointer; }
   details p { margin: 10px 0 0; color: var(--muted); font-size:15px; }
@@ -71,7 +64,7 @@
 <header>
   <div class="wrap nav">
     <div class="brand"><span class="mark">B</span> Blog Backup</div>
-    <a class="cta" href="#pricing">가격 보기</a>
+    <a class="cta" href="#free">무료로 쓰기</a>
   </div>
 </header>
 
@@ -83,13 +76,13 @@
       티스토리 관리자 백업은 <strong>HTML 파일 묶음</strong>이고, <strong>30일에 한 번</strong>만 받을 수 있습니다.
       이 확장은 지금 바로, 원하는 만큼, 글·이미지·카테고리·태그를
       <strong>Markdown 파일과 ZIP 하나</strong>로 만들어 Obsidian·Notion·WordPress로 바로 옮길 수 있게 합니다.
-      설치 후 3분, 업로드 없음.
+      설치 후 3분, 업로드 없음, 글 수 제한 없음.
     </p>
     <div class="actions">
       <a class="btn btn-primary" href="#install" id="cta-install-top">Chrome에 추가 (무료)</a>
       <a class="btn btn-ghost" href="#how">어떻게 동작하나요</a>
     </div>
-    <p class="fineprint">무료: 한 번에 10개 글 · Pro: <strong>₩19,000 / 1년 구독</strong>(12개월마다 자동 갱신, 언제든 해지) · <a href="#terms">구독·환불 안내</a> · <a href="privacy-policy.html">개인정보 처리방침</a></p>
+    <p class="fineprint">글 수 제한 없이 전체 백업 · 결제·로그인 없음 · 외부 서버 전송 없음 · <a href="privacy-policy.html">개인정보 처리방침</a></p>
   </section>
 
   <section class="wrap" id="how">
@@ -120,57 +113,14 @@
     </div>
   </section>
 
-  <section class="wrap" id="pricing">
-    <h2>가격</h2>
-    <p class="sub">Pro는 연 구독입니다. 12개월마다 자동 갱신되고, 언제든 해지할 수 있습니다.</p>
-    <div class="price">
-      <div class="plan">
-        <h3>무료</h3>
-        <div class="amount">₩0</div>
-        <ul>
-          <li>한 번에 10개 글</li>
-          <li>이미지 포함</li>
-          <li>Markdown + index.csv</li>
-        </ul>
-        <a class="btn btn-ghost" href="#install">설치하기</a>
-      </div>
-      <div class="plan hot">
-        <span class="pill">추천</span>
-        <h3>Pro (연 구독)</h3>
-        <div class="amount">₩19,000 <span>/ 1년</span></div>
-        <ul>
-          <li>글 수 제한 없음</li>
-          <li>이미지 전체 저장</li>
-          <li>구독 중 업데이트 무료</li>
-          <li>라이선스 키 1개로 이 기기에서 사용</li>
-          <li>12개월마다 자동 갱신 · 언제든 해지</li>
-        </ul>
-        <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_k84sRw6NLP4MlpJ33dCE4W6pchMsMWY5J3oYY4d9Q30?locale=ko" target="_blank" rel="noopener">Pro 구독 시작</a>
-        <p class="notice">결제 화면은 한국어로 열립니다(카드·카카오페이·네이버페이, KRW 결제). 결제·영수증·세금은 Polar(polar.sh)가 처리합니다. 구독 후 메일로 받은 키를 팝업에 붙여 넣으세요. 결제일로부터 12개월마다 같은 금액이 자동 결제되며, 해지하지 않으면 계속 갱신됩니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="terms">
-    <h2>구독·환불 안내</h2>
-    <p class="sub">Pro(연 구독)의 결제 조건을 한 곳에 정리했습니다.</p>
+  <section class="wrap" id="free">
+    <h2>핵심 기능은 계속 무료입니다</h2>
+    <p class="sub">글 수 제한 없이 Markdown + 이미지 + index.csv 로컬 일괄 백업. 결제·로그인·외부 데이터 전송이 없습니다.</p>
     <div class="grid">
-      <div class="card">
-        <h3>결제 주기와 금액</h3>
-        <p>Pro는 <strong>₩19,000 / 1년</strong> 구독입니다(부가세 포함, KRW 결제). 첫 결제일로부터 12개월마다 같은 금액이 자동으로 청구되며, 해지하기 전까지 갱신됩니다. 갱신일과 영수증은 Polar가 보내는 메일에서 확인할 수 있습니다.</p>
-      </div>
-      <div class="card">
-        <h3>해지 방법</h3>
-        <p>영수증 메일에 있는 <strong>Polar 고객 포털</strong> 링크에서 언제든 해지할 수 있습니다. 해지해도 이미 결제한 기간이 끝날 때까지는 Pro가 유지되고, 다음 갱신부터 청구되지 않습니다. 해지 후 기간이 끝나면 확장은 자동으로 무료 버전(한 번에 10개)으로 돌아갑니다.</p>
-      </div>
-      <div class="card">
-        <h3>환불</h3>
-        <p>결제일로부터 <strong>14일 이내</strong>이고 Pro 기능을 실제로 사용하지 않은 경우 전액 환불합니다. 이미 Pro로 백업을 실행한 뒤라면 해당 결제 기간의 환불은 어렵습니다. 환불 요청은 영수증 메일의 Polar 연락처 또는 <a href="mailto:byguide0111@gmail.com">byguide0111@gmail.com</a>으로 보내 주세요.</p>
-      </div>
-      <div class="card">
-        <h3>판매자</h3>
-        <p>이 확장과 Pro 구독의 판매자는 <strong>ToolScout AI(개인 개발자, 문의 byguide0111@gmail.com)</strong>입니다. <strong>Google은 판매자가 아니며</strong>, 결제·영수증·세금은 Polar Software, Inc.가 판매자(merchant of record)로서 처리합니다. Google 계정 결제나 Chrome 웹스토어 결제로는 청구되지 않습니다.</p>
-      </div>
+      <div class="card"><span class="tick">✓</span><h3>글 수 제한 없음</h3><p>몇 개든, 블로그 전체를 한 번에 돌립니다. 백업할 글 수를 줄이거나 결제를 요구하는 단계가 없습니다.</p></div>
+      <div class="card"><span class="tick">✓</span><h3>Markdown + 이미지 + index.csv</h3><p>글마다 front matter가 붙은 <code>.md</code> 파일, 본문 이미지는 상대경로로 연결, 전체 목록은 <code>index.csv</code> 하나로. 모두 ZIP 한 파일에 담깁니다.</p></div>
+      <div class="card"><span class="tick">✓</span><h3>결제·로그인 없음</h3><p>계정 가입도, 라이선스 키도, 구독도 없습니다. 설치하면 그대로 전체 기능을 씁니다.</p></div>
+      <div class="card"><span class="tick">✓</span><h3>외부 전송 없음</h3><p>개발자 서버가 없고 블로그 데이터를 어디로도 보내지 않습니다. 파일은 내 컴퓨터 다운로드 폴더에만 저장됩니다.</p></div>
     </div>
   </section>
 
@@ -180,9 +130,10 @@
       <p class="sub" style="margin-bottom:14px">확장이 하는 일은 “내 블로그를 내 컴퓨터로 내려받기” 하나입니다.</p>
       <ul>
         <li>블로그 글·이미지를 <strong>어디에도 업로드하지 않습니다</strong>. 개발자 서버가 없습니다.</li>
+        <li>개인정보·블로그 데이터·인증 정보를 <strong>수집하거나 외부로 전송하지 않습니다</strong>.</li>
         <li>방문 기록·검색 기록·다른 탭은 읽지 않습니다.</li>
-        <li>Pro 키를 등록한 경우에만, 키와 판매 조직 ID가 Polar로 전송됩니다(글 내용은 포함되지 않음).</li>
-        <li>분석·광고·추적 코드 없음.</li>
+        <li>계정·결제·라이선스 정보를 받지 않습니다. 분석·광고·추적 코드 없음.</li>
+        <li>모든 처리는 브라우저 안에서 끝납니다(100% 로컬 처리).</li>
       </ul>
       <p><a href="privacy-policy.html">전체 개인정보 처리방침 →</a></p>
     </div>
@@ -192,7 +143,7 @@
     <h2>설치</h2>
     <p class="sub">Chrome 116 이상에서 동작합니다. 설치 후 관리자 권한이나 계정 가입이 필요 없습니다.</p>
     <div class="grid">
-      <div class="card"><span class="num">1</span><h3>확장 설치</h3><p id="store-status">Chrome 웹스토어 등록 심사 중입니다. 공개되면 이 페이지와 확장 팝업의 <em>Pro 구독하기</em> 링크가 열립니다.</p></div>
+      <div class="card"><span class="num">1</span><h3>확장 설치</h3><p id="store-status">Chrome 웹스토어 등록 심사 중입니다. 공개되면 이 페이지의 설치 버튼이 스토어로 연결됩니다.</p></div>
       <div class="card"><span class="num">2</span><h3>블로그 주소 입력</h3><p>툴바의 아이콘을 누르고 <code>myblog.tistory.com</code>을 넣습니다.</p></div>
       <div class="card"><span class="num">3</span><h3>백업 시작</h3><p>진행률이 보이고, 끝나면 ZIP 하나가 다운로드 폴더에 저장됩니다.</p></div>
     </div>
@@ -200,21 +151,20 @@
 
   <section class="wrap">
     <h2>자주 묻는 질문</h2>
-    <details><summary>비공개 글이나 이웃공개 글도 백업되나요?</summary><p>현재 v0.1은 공개 글만 백업합니다. 로그인 세션을 이용한 비공개 글 백업은 다음 버전에서 다룹니다.</p></details>
-    <details><summary>티스토리 관리자의 공식 백업과 무엇이 다른가요?</summary><p>공식 백업은 (1) 30일에 한 번만 신청할 수 있고, (2) 글마다 HTML 파일 + 이미지 폴더로 떨어지며, (3) 티스토리로 복원할 수 없습니다. 이 확장은 그 제한 없이 <strong>지금 바로</strong>, 글을 <strong>Markdown + front matter</strong>로, 이미지를 상대경로로 연결해 ZIP 하나로 만듭니다. 공식 백업 파일(HTML)을 Markdown으로 바꾸는 기능은 v0.2에서 추가합니다.</p></details>
+    <details><summary>정말 무료인가요?</summary><p>네. 설치하면 전체 기능을 그대로 씁니다. 계정 가입, 결제, 라이선스 키, 구독이 모두 필요 없고 글 수 제한도 없습니다.</p></details>
+    <details><summary>비공개 글이나 이웃공개 글도 백업되나요?</summary><p>현재 버전은 공개 글만 백업합니다. 로그인 세션을 이용한 비공개 글 백업은 아직 지원하지 않습니다.</p></details>
+    <details><summary>티스토리 관리자의 공식 백업과 무엇이 다른가요?</summary><p>공식 백업은 (1) 30일에 한 번만 신청할 수 있고, (2) 글마다 HTML 파일 + 이미지 폴더로 떨어지며, (3) 티스토리로 복원할 수 없습니다. 이 확장은 그 제한 없이 <strong>지금 바로</strong>, 글을 <strong>Markdown + front matter</strong>로, 이미지를 상대경로로 연결해 ZIP 하나로 만듭니다. 공식 백업 파일(HTML)을 Markdown으로 바꾸는 기능은 아직 없습니다.</p></details>
     <details><summary>댓글도 저장되나요?</summary><p>아니요. 글 본문·이미지·메타데이터만 저장합니다.</p></details>
-    <details><summary>WordPress로 바로 옮길 수 있나요?</summary><p>지금은 Markdown과 이미지, index.csv를 줍니다. WordPress 업로드용 WXR(export.xml)은 v0.2에서 추가합니다.</p></details>
-    <details><summary>큰 블로그도 되나요?</summary><p>글 1,000개 이상도 동작하지만 서버에 부담을 주지 않도록 글 사이에 0.9초 간격을 둡니다. 1,000개면 20~30분 정도 걸립니다.</p></details>
-    <details><summary>티스토리 구조가 바뀌면 어떻게 되나요?</summary><p>파서를 업데이트해 확장을 새 버전으로 배포합니다. Pro 구매자는 추가 결제 없이 업데이트를 받습니다.</p></details>
-    <details><summary>환불은 되나요?</summary><p>결제일로부터 14일 이내이고 Pro 기능을 실제로 사용하지 않았다면 전액 환불합니다. 영수증 메일의 Polar 연락처나 byguide0111@gmail.com으로 요청해 주세요. 구독은 영수증 메일의 Polar 고객 포털에서 언제든 해지할 수 있고, 해지해도 이미 결제한 1년은 그대로 사용할 수 있습니다.</p></details>
-    <details><summary>구독을 해지하면 어떻게 되나요?</summary><p>다음 갱신이 취소되고, 이미 결제한 기간이 끝날 때까지는 Pro가 유지됩니다. 기간이 끝나면 확장은 자동으로 무료 버전(한 번에 10개 글)으로 돌아가며, 다시 구독하면 같은 키로 Pro를 다시 쓸 수 있습니다. 블로그 백업 파일은 해지와 무관하게 이미 내 컴퓨터에 저장된 그대로 남습니다.</p></details>
+    <details><summary>WordPress로 바로 옮길 수 있나요?</summary><p>지금은 Markdown과 이미지, index.csv를 줍니다. WordPress 업로드용 WXR(export.xml) 내보내기는 아직 지원하지 않습니다.</p></details>
+    <details><summary>큰 블로그도 되나요?</summary><p>글 1,000개 이상도 동작하지만 서버에 부담을 주지 않도록 글 사이에 0.9초 간격을 둡니다. 1,000개면 20~30분 정도 걸립니다. 글 수 제한은 없습니다.</p></details>
+    <details><summary>티스토리 구조가 바뀌면 어떻게 되나요?</summary><p>파서를 업데이트해 확장을 새 버전으로 배포합니다. 업데이트는 무료로 받으실 수 있습니다.</p></details>
+    <details><summary>내 글이 어디로 전송되나요?</summary><p>어디로도 가지 않습니다. 글과 이미지는 티스토리에서 읽어 사용자 브라우저 안에서 ZIP으로 만들고, 사용자 컴퓨터의 다운로드 폴더에 저장됩니다. 개발자 서버나 외부 분석 서비스로 보내는 데이터가 없습니다.</p></details>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
     <p>Blog Backup for Tistory — 독립적으로 만든 도구이며 Tistory·Kakao Corp.와 제휴 관계가 없습니다.</p>
-    <p>Pro 구독의 판매자는 ToolScout AI(개인 개발자)이며, <strong>Google은 판매자가 아닙니다</strong>. 결제·영수증·세금은 Polar Software, Inc.가 처리합니다.</p>
     <p>문의: <a href="mailto:byguide0111@gmail.com">byguide0111@gmail.com</a> · <a href="privacy-policy.html">개인정보 처리방침</a></p>
   </div>
 </footer>

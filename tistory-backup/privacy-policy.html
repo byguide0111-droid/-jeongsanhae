@@ -30,17 +30,20 @@
 <body>
 <main>
   <h1>개인정보 처리방침</h1>
-  <p class="updated">Blog Backup for Tistory · 시행일 2026-11-19 · 최종 수정 2026-11-19</p>
+  <p class="updated">Blog Backup for Tistory · 시행일 2026-11-19 · 최종 수정 2026-12-09</p>
 
   <div class="callout">
     <strong>한 줄 요약:</strong> 이 확장은 블로그 글을 사용자의 컴퓨터로 내려받는 일만 합니다.
-    블로그 내용을 개발자나 제3자에게 보내지 않고, 서버도 운영하지 않습니다.
+    개인정보·블로그 데이터·인증 정보 등 <strong>어떤 데이터도 외부 서버로 수집하거나 전송하지 않으며</strong>,
+    모든 처리는 사용자의 브라우저 안에서 끝납니다(100% 로컬 처리).
   </div>
 
   <h2>1. 수집하지 않는 정보</h2>
-  <p>다음을 포함해 어떤 개인정보도 수집·판매·공유하지 않습니다.</p>
+  <p>다음을 포함해 어떤 개인정보도 수집·판매·공유하지 않습니다. 수집할 서버 자체를 운영하지 않습니다.</p>
   <ul>
-    <li>이름, 이메일, 전화번호, 주소 등 식별 정보</li>
+    <li>이름, 이메일, 전화번호, 주소 등 식별 정보 (회원가입·로그인이 없습니다)</li>
+    <li>비밀번호, 쿠키, 인증 토큰 등 인증 정보</li>
+    <li>카드번호 등 결제 정보 (결제 기능이 없습니다)</li>
     <li>방문 기록, 검색 기록, 다른 탭의 내용</li>
     <li>블로그 글·이미지의 내용(사용자 기기 밖으로 나가지 않습니다)</li>
     <li>분석(애널리틱스)·광고·추적 스크립트 일체 없음</li>
@@ -52,28 +55,25 @@
     <tbody>
       <tr><td>사용자가 입력한 티스토리 블로그의 공개 페이지(글, sitemap.xml, RSS)</td><td>백업 파일을 만들기 위해 읽기만 함</td><td>저장하지 않음(변환 후 ZIP으로만 저장)</td></tr>
       <tr><td>본문 이미지</td><td>ZIP에 함께 저장</td><td>사용자 기기(다운로드 폴더)</td></tr>
-      <tr><td>진행 상태, 최근 설정</td><td>팝업을 닫았다 열어도 진행률을 보여주기 위해</td><td><code>chrome.storage.session</code> (브라우저 세션)</td></tr>
-      <tr><td>Pro 라이선스 키</td><td>구매 확인</td><td><code>chrome.storage.local</code> (사용자 기기)</td></tr>
+      <tr><td>진행 상태</td><td>팝업을 닫았다 열어도 진행률을 보여주기 위해</td><td><code>chrome.storage.session</code> (브라우저 세션, 브라우저를 닫으면 사라짐)</td></tr>
     </tbody>
   </table>
 
   <h2>3. 네트워크 통신</h2>
-  <p>확장이 외부로 요청하는 곳은 두 종류뿐입니다.</p>
+  <p>확장이 외부로 요청하는 곳은 한 종류이며, 사용자가 지정한 블로그와 그 이미지 호스트뿐입니다.</p>
   <ul>
     <li><strong>사용자가 지정한 블로그</strong>(<code>*.tistory.com</code>)와 그 이미지 호스트(<code>*.kakaocdn.net</code>, <code>*.daumcdn.net</code>) — 글과 이미지를 읽기 위해</li>
-    <li><strong>Polar</strong>(<code>api.polar.sh</code>) — 사용자가 Pro 라이선스 키를 등록한 경우에만. 전송 내용은 <em>라이선스 키, 확장 프로그램의 판매 조직 ID, 설치 라벨</em>뿐이며 블로그 내용은 포함되지 않습니다.</li>
   </ul>
-  <p>라이선스를 등록하지 않으면 Polar로 어떤 요청도 가지 않습니다.</p>
+  <p>그 밖의 서버로는 어떤 요청도 보내지 않습니다. 개발자 서버, 분석 서비스, 결제 서비스와의 통신이 없습니다.</p>
 
   <h2>4. 제3자 제공</h2>
-  <p>없습니다. 다만 Pro 라이선스를 구매할 때는 결제·영수증·세금 처리를 위해 Polar Software, Inc.(polar.sh)가 판매자(merchant of record)로서 구매자의 이메일과 결제 정보를 직접 받습니다. 이는 구매자의 브라우저에서 Polar 결제 페이지로 이동해 이루어지며, 확장은 이 정보를 받지 않습니다. Polar의 처리는 Polar 개인정보 처리방침을 따릅니다.</p>
-  <p>라이선스 확인을 위해 Polar로 보내는 값은 <em>라이선스 키, 판매 조직 ID, 설치 라벨</em>뿐입니다.</p>
+  <p>없습니다. 수집하는 데이터가 없으므로 판매·이전·공유할 대상도 없습니다. 결제·계정·분석 서비스를 사용하지 않습니다.</p>
 
   <h2>5. 보관과 삭제</h2>
   <ul>
-    <li>블로그 내용은 저장하지 않습니다. 만든 ZIP은 사용자가 직접 관리합니다.</li>
-    <li>라이선스 키는 팝업의 <em>이 기기에서 키 삭제</em>로 즉시 지울 수 있습니다.</li>
-    <li>확장을 삭제하면 <code>chrome.storage</code>에 있던 모든 값이 함께 삭제됩니다.</li>
+    <li>블로그 내용은 저장하지 않습니다. 만든 ZIP은 사용자가 직접 관리하며, 지우면 그대로 사라집니다.</li>
+    <li>진행 상태는 브라우저 세션에만 있으며, 브라우저를 닫으면 자동으로 사라집니다.</li>
+    <li>확장을 삭제하면 남아 있는 값도 함께 삭제됩니다.</li>
   </ul>
 
   <h2>6. 권한 사용 범위(Limited Use)</h2>
@@ -95,12 +95,12 @@
     <h2>Privacy Policy (English summary)</h2>
     <p><strong>Blog Backup for Tistory</strong> converts a public Tistory blog into Markdown files on your own computer.</p>
     <ul>
-      <li><strong>We collect nothing.</strong> No account, no analytics, no advertising, no tracking. The developer operates no server.</li>
+      <li><strong>We collect nothing.</strong> No account, no login, no payment, no analytics, no advertising, no tracking. The developer operates no server.</li>
+      <li><strong>No data leaves your browser.</strong> Personal information, blog data and credentials are never collected or sent to an external server; all processing happens locally in your browser.</li>
       <li><strong>What the extension reads:</strong> the public blog pages you point it at (<code>*.tistory.com</code>) and their images (<code>*.kakaocdn.net</code>, <code>*.daumcdn.net</code>). Files are written to your Downloads folder; post content is never uploaded.</li>
-      <li><strong>Local storage only:</strong> progress state in <code>chrome.storage.session</code>, your licence key (if any) in <code>chrome.storage.local</code>.</li>
-      <li><strong>Licence check:</strong> if you activate a Pro key, the key, our Polar organization id and an install label are sent to <code>api.polar.sh</code> to confirm the purchase. No blog content is included.</li>
+      <li><strong>Local storage only:</strong> progress state in <code>chrome.storage.session</code>, cleared when the browser closes.</li>
       <li><strong>No sale or transfer</strong> of user data; use is limited to the extension's single purpose (backing up a blog you have access to).</li>
-      <li><strong>Delete anytime:</strong> remove the key in the popup, or uninstall the extension to erase all stored values.</li>
+      <li><strong>Delete anytime:</strong> the session state clears with the browser, and uninstalling the extension erases any remaining values.</li>
     </ul>
     <p>Contact: <a href="mailto:byguide0111@gmail.com">byguide0111@gmail.com</a></p>
   </section>
